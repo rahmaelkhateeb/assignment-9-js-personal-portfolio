@@ -1,0 +1,93 @@
+/* التنقل السلس، وبنسيب مساحة للـ navbar الثابت */
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* ---------- Active link ---------- */
+.nav-links a {
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to left, var(--color-primary), var(--color-secondary));
+  transition: width 0.3s;
+}
+
+.nav-links a.is-active {
+  color: var(--color-primary);
+}
+
+.nav-links a.is-active::after {
+  width: 100%;
+}
+
+/* ---------- Portfolio tabs ---------- */
+.portfolio-item.is-hidden {
+  display: none;
+}
+
+.portfolio-item.is-entering {
+  animation: portfolio-in 0.4s ease;
+}
+
+@keyframes portfolio-in {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+
+/* ---------- Carousel ---------- */
+.carousel-indicator.is-active {
+  background-color: var(--color-accent);
+  scale: 1.25;
+}
+
+/* ---------- Settings sidebar ---------- */
+#settings-toggle.is-open {
+  right: 20rem; /* نفس عرض الـ sidebar (w-80) */
+}
+
+.font-option.active {
+  border-color: var(--color-primary);
+}
+
+.color-swatch {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: scale 0.2s;
+}
+
+.color-swatch:hover {
+  scale: 1.12;
+}
+
+.color-swatch[aria-pressed="true"] {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .portfolio-item.is-entering {
+    animation: none;
+  }
+
+  #testimonials-carousel {
+    transition: none;
+  }
+}
